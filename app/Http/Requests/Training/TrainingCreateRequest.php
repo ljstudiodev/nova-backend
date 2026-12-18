@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Requests\Training;
+
+use App\Enums\TrainingTypes;
+use App\Models\Training;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Enum;
+use App\Rules\ExistsWithTrashedRule;
+use App\Models\Entity;
+use App\Policies\EntityPolicy;
+
+class TrainingCreateRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return $this->user()->can('create', Training::class);
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'name' => 'required|string|unique:trainings,name',
+            'entity_id' => ['sometimes', 'nullable', 'integer', ExistsWithTrashedRule::make($this->user(), 'entities', 'id', EntityPolicy::class, Entity::class, $this->input('entity_id'))],
+            'training_type' => ['required', new Enum(TrainingTypes::class)]
+        ];
+    }
+}
