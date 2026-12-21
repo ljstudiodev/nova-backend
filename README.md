@@ -74,6 +74,8 @@ Cursos, aulas, trilhas, treinamentos, exames, certificados, conquistas, newslett
 
 Requisitos: PHP 8.2+, Composer, MySQL e Redis.
 
+> **Observação:** este é um backend só de API, sem `package.json`. Os scripts `composer setup` e `composer dev`, herdados do Laravel, chamam `npm` e falham nas etapas de front-end. Use os comandos abaixo.
+
 ```bash
 composer install
 cp .env.example .env
